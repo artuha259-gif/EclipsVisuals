@@ -22,8 +22,16 @@ jobs:
       - name: Build JAR
         run: chmod +x gradlew && ./gradlew build
 
-      - name: Upload JAR
+      - name: Prepare ZIP
+        run: |
+          mkdir -p release
+          cp build/libs/*.jar release/
+          cd release
+          zip -r ../EclipsVisuals.zip .
+
+      - name: Upload ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: EclipsVisuals-JAR
-          path: build/libs/*.jar
+          name: EclipsVisuals-ZIP
+          path: EclipsVisuals.zip
+
