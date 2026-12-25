@@ -1,9 +1,9 @@
 # ECLIPS VISUALS
-Minecraft 1.21.1, Fabric Loader 0.16.5+, Fabric API 0.102.0+1.21.1, Java 21.
+Minecraft 1.21.4, Fabric Loader 0.16.10+, Fabric API 0.119.2+1.21.4, Java 21.
 
 ## Сборка
 GitHub: загрузите всё (включая папку .github) в репозиторий → Actions → build → артефакт eclips-visuals.
-Локально (Java 21 + Gradle 8.10): `gradle build`, файл в build/libs (не *-sources).
+Локально (Java 21 + Gradle 8.12): `gradle build`, файл в build/libs (не *-sources).
 
 ## Установка
 Положите eclips-visuals-1.0.0.jar и Fabric API в .minecraft/mods.

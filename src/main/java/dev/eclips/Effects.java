@@ -4,18 +4,18 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.concurrent.ThreadLocalRandom;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gl.ShaderProgramKeys;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.client.render.*;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.particle.*;
 import net.minecraft.util.math.Vec3d;
 import org.joml.Matrix4f;
-import org.joml.Vector3f;
 
 public final class Effects {
     private static ParticleEffect dust(Module m) {
         int c = m.color();
-        return new DustParticleEffect(new Vector3f((c >> 16 & 255) / 255f, (c >> 8 & 255) / 255f, (c & 255) / 255f), m.f("Size"));
+        return new DustParticleEffect(c & 0xFFFFFF, m.f("Size"));
     }
 
     static void tick(MinecraftClient client) {
@@ -64,7 +64,7 @@ public final class Effects {
         RenderSystem.defaultBlendFunc();
         RenderSystem.enableDepthTest();
         RenderSystem.disableCull();
-        RenderSystem.setShader(GameRenderer::getPositionColorProgram);
+        RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
         BufferBuilder b = Tessellator.getInstance().begin(VertexFormat.DrawMode.TRIANGLE_FAN, VertexFormats.POSITION_COLOR);
         int color = m.color(), tip = color | 0xFF000000;
         float radius = m.f("Radius"), spin = (System.currentTimeMillis() % 6000) / 6000f * 6.2832f;
